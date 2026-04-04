@@ -110,9 +110,14 @@ main {
   gap: 40px;
   align-items: start;
 }
+/* hero-mobile-title : caché sur desktop, visible sur mobile */
+.hero-mobile-title { display: none; }
+
 @media (max-width: 780px) {
   main { grid-template-columns: 1fr; }
   .sidebar { display: none; }
+  .header-title { display: none; }
+  .hero-mobile-title { display: block; }
 }
 
 /* ── Sidebar ────────────────────────────────────────────── */
