@@ -76,7 +76,8 @@ const clearSearch = (function () {
   let timer, lastSent;
 
   function filter() {
-    const words = normalize(input.value).split(' ').filter(Boolean);
+    const words = normalize(input.value).split(' ').filter(Boolean)
+      .map(w => w.length > 3 ? w.replace(/[sx]$/, '') : w); // « factures » trouve aussi « facture »
     let count = 0;
     items.forEach(({ el, text }) => {
       el.hidden = !words.every(w => text.includes(w));
@@ -108,7 +109,12 @@ const clearSearch = (function () {
   input.addEventListener('input', filter);
   input.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
   // Un lien interne peut viser une section masquée par la recherche
-  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) clear(); }, true);
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    clear();
+    if (link.hash === location.hash) openFromHash(); // même lien recliqué : hashchange ne se déclenche pas
+  }, true);
   return clear;
 })();
 
@@ -144,8 +150,12 @@ document.getElementById('annee').textContent = new Date().getFullYear();
 function openFromHash() {
   const item = document.getElementById(location.hash.slice(1));
   if (!item || !item.classList.contains('accordion-item')) return;
+  // Sans animation : une réponse qui se replie au-dessus décalerait l'arrivée
+  const bodies = item.closest('.accordion').querySelectorAll('.accordion-body');
+  bodies.forEach(b => { b.style.transition = 'none'; });
   if (!item.classList.contains('open')) toggle(item.querySelector('.accordion-btn'));
   item.scrollIntoView();
+  requestAnimationFrame(() => bodies.forEach(b => { b.style.transition = ''; }));
 }
 window.addEventListener('hashchange', () => {
   const target = document.getElementById(location.hash.slice(1));

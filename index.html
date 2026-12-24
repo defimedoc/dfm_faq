@@ -62,8 +62,8 @@
     <nav>
       <a href="#profil"><span class="nav-icon" aria-hidden="true">👤</span> Profil &amp; Facturation</a>
       <a href="#navigation"><span class="nav-icon" aria-hidden="true">📱</span> Navigation</a>
-      <a href="#mfo"><span class="nav-icon" aria-hidden="true">🛒</span> Abonnement via Ma Formation Officinale</a>
       <a href="#equipe"><span class="nav-icon" aria-hidden="true">👥</span> Gestion d'équipe</a>
+      <a href="#mfo"><span class="nav-icon" aria-hidden="true">🛒</span> Équipe via MFO</a>
       <a href="#commercial"><span class="nav-icon" aria-hidden="true">🤝</span> Commercial</a>
       <a href="#dpc"><span class="nav-icon" aria-hidden="true">🎓</span> DPC</a>
     </nav>
@@ -110,7 +110,7 @@
           </button>
           <div class="accordion-body" id="reponse-moyen-paiement">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Responsable d'un abonnement d'équipe souscrit via MFO&nbsp;? Consultez <a href="#mfo-factures">cette réponse</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Cliquez sur votre pseudo en haut à droite → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
@@ -127,7 +127,7 @@
           </button>
           <div class="accordion-body" id="reponse-factures">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Responsable d'un abonnement d'équipe souscrit via MFO&nbsp;? Consultez <a href="#mfo-factures">cette réponse</a>.</div>
               <p><strong>Abonnement souscrit via l'application&nbsp;:</strong></p>
               <ul>
                 <li><a href="https://support.apple.com/fr-fr/HT204088" target="_blank">Apple Store – voir la procédure</a></li>
@@ -187,9 +187,24 @@
           </button>
           <div class="accordion-body" id="reponse-connexion-refusee">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Votre équipe est abonnée via MFO&nbsp;? Votre mot de passe Défimédoc est celui de Ma Formation Officinale au moment de la création du compte, sauf si vous l'avez changé depuis sur Défimédoc. <a href="#mfo-identifiants">En savoir plus</a>.</div>
               <p>Suite à certaines mises à jour, l'application peut rencontrer des difficultés de connexion.</p>
               <div class="callout"><strong>Solution rapide&nbsp;:</strong> Désinstallez puis réinstallez l'application, puis retentez de vous connecter.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" id="mfo-identifiants">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-identifiants">
+            <span class="accordion-btn-text"><span aria-hidden="true">🔑</span> Mon équipe est abonnée via MFO : quels identifiants utiliser ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-identifiants">
+            <div class="accordion-body-inner">
+              <p>Que vous soyez responsable de l'abonnement ou membre de l'équipe, votre compte Défimédoc a été créé automatiquement. Pour votre première connexion, utilisez l'adresse e-mail et le mot de passe de votre compte Ma Formation Officinale.</p>
+              <div class="callout">Ensuite, les deux mots de passe sont indépendants. Si vous changez celui de Ma Formation Officinale, celui de Défimédoc ne change pas, et inversement.</div>
+              <p style="margin-top:12px">Mot de passe Défimédoc oublié&nbsp;? Cliquez sur <strong>«&nbsp;mot de passe oublié&nbsp;?&nbsp;»</strong> sur <a href="https://www.defimedoc.fr/login" target="_blank" rel="noopener noreferrer">https://www.defimedoc.fr/login</a></p>
+              <p>Vous aviez déjà un compte Défimédoc avant l'abonnement de votre équipe, ou la connexion échoue toujours&nbsp;? Écrivez à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</p>
             </div>
           </div>
         </div>
@@ -212,78 +227,6 @@
       </div>
     </section>
 
-    <!-- Abonnement via MFO -->
-    <section class="faq-section" id="mfo">
-      <div class="section-header">
-        <div class="section-icon" aria-hidden="true">🛒</div>
-        <h2>Abonnement via Ma Formation Officinale</h2>
-      </div>
-      <div class="accordion">
-
-        <div class="accordion-item" id="mfo-abonnement">
-          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-abonnement">
-            <span class="accordion-btn-text"><span aria-hidden="true">🛒</span> S'abonner à Défimédoc depuis son espace MFO</span>
-            <span class="accordion-chevron" aria-hidden="true">▼</span>
-          </button>
-          <div class="accordion-body" id="reponse-mfo-abonnement">
-            <div class="accordion-body-inner">
-              <div class="steps">
-                <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.maformationofficinale.com/connexion" target="_blank" rel="noopener noreferrer">https://www.maformationofficinale.com/connexion</a></span></div>
-                <div class="step"><span class="step-num">2</span><span class="step-text">Cliquez sur votre prénom (en haut à droite) → <strong>«&nbsp;Ma pharmacie&nbsp;»</strong> → <strong>«&nbsp;Défimédoc&nbsp;»</strong></span></div>
-                <div class="step"><span class="step-num">3</span><span class="step-text">Choisissez votre formule, puis le nombre de licences</span></div>
-                <div class="step"><span class="step-num">4</span><span class="step-text">Cliquez sur <strong>«&nbsp;Continuer et signer&nbsp;»</strong> et validez la signature par SMS</span></div>
-                <div class="step"><span class="step-num">5</span><span class="step-text">Ajoutez les membres de votre équipe</span></div>
-              </div>
-              <div class="callout">L'offre comprend 2 mois d'essai gratuit.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item" id="mfo-identifiants">
-          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-identifiants">
-            <span class="accordion-btn-text"><span aria-hidden="true">🔑</span> Quels identifiants utiliser dans l'application ?</span>
-            <span class="accordion-chevron" aria-hidden="true">▼</span>
-          </button>
-          <div class="accordion-body" id="reponse-mfo-identifiants">
-            <div class="accordion-body-inner">
-              <p>Votre compte Défimédoc est créé automatiquement. Connectez-vous avec l'adresse e-mail et le mot de passe de votre compte Ma Formation Officinale. C'est aussi le cas pour chaque membre de votre équipe.</p>
-              <div class="callout">Vous aviez déjà un compte Défimédoc ou la connexion échoue&nbsp;? Écrivez à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item" id="mfo-equipe">
-          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-equipe">
-            <span class="accordion-btn-text"><span aria-hidden="true">👥</span> Gérer les licences et les membres</span>
-            <span class="accordion-chevron" aria-hidden="true">▼</span>
-          </button>
-          <div class="accordion-body" id="reponse-mfo-equipe">
-            <div class="accordion-body-inner">
-              <div class="steps">
-                <div class="step"><span class="step-num">1</span><span class="step-text">Dans votre espace MFO, ouvrez votre prénom → <strong>«&nbsp;Ma pharmacie&nbsp;»</strong> → <strong>«&nbsp;Défimédoc&nbsp;»</strong></span></div>
-                <div class="step"><span class="step-num">2</span><span class="step-text">Ajoutez ou retirez des licences et des membres</span></div>
-              </div>
-              <div class="callout">Un collaborateur n'apparaît dans la liste que s'il a finalisé la création de son compte Ma Formation Officinale.</div>
-              <div class="callout">Pour changer le responsable de l'abonnement, écrivez à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item" id="mfo-factures">
-          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-factures">
-            <span class="accordion-btn-text"><span aria-hidden="true">📄</span> Factures et paiement</span>
-            <span class="accordion-chevron" aria-hidden="true">▼</span>
-          </button>
-          <div class="accordion-body" id="reponse-mfo-factures">
-            <div class="accordion-body-inner">
-              <p>Votre abonnement Défimédoc figure sur votre facture Ma Formation Officinale. Il n'y a pas de moyen de paiement à enregistrer sur defimedoc.fr. Une question&nbsp;? <a href="tel:0241324242">02 41 32 42 42</a>.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- Gestion d'équipe -->
     <section class="faq-section" id="equipe">
       <div class="section-header">
@@ -299,7 +242,7 @@
           </button>
           <div class="accordion-body" id="reponse-licences">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Vous avez abonné votre équipe depuis votre espace MFO&nbsp;? Consultez <a href="#mfo-equipe">cette réponse</a>.</div>
               <p>Contactez-nous directement&nbsp;: <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a></p>
             </div>
           </div>
@@ -320,7 +263,7 @@
               </div>
               <p style="margin-top:12px">Mois par mois, vous voyez le nombre de quiz faits, validés (score de 70/100 ou plus) et refaits.</p>
               <div class="callout">Le détail des notes quiz par quiz n'est pas affiché. Ces statistiques sont consultables sur le site, pas dans l'application.</div>
-              <div class="callout">Abonné depuis votre espace MFO&nbsp;? Le bouton <strong>«&nbsp;Statistiques de mon équipe&nbsp;»</strong>, dans la gestion de votre abonnement Défimédoc, mène à la même page.</div>
+              <div class="callout">Vous avez abonné votre équipe depuis votre espace MFO&nbsp;? Le bouton <strong>«&nbsp;Statistiques de mon équipe&nbsp;»</strong>, dans la gestion de votre abonnement Défimédoc, mène à la même page.</div>
             </div>
           </div>
         </div>
@@ -332,7 +275,7 @@
           </button>
           <div class="accordion-body" id="reponse-membres">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Vous avez abonné votre équipe depuis votre espace MFO&nbsp;? Consultez <a href="#mfo-equipe">cette réponse</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
@@ -351,7 +294,7 @@
           </button>
           <div class="accordion-body" id="reponse-invitation-non-recue">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Vous avez abonné votre équipe depuis votre espace MFO&nbsp;? Consultez <a href="#mfo-equipe">cette réponse</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
@@ -369,7 +312,7 @@
           </button>
           <div class="accordion-body" id="reponse-modifier-membre">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Vous avez abonné votre équipe depuis votre espace MFO&nbsp;? Consultez <a href="#mfo-equipe">cette réponse</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
@@ -388,13 +331,73 @@
           </button>
           <div class="accordion-body" id="reponse-rattachement">
             <div class="accordion-body-inner">
-              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
+              <div class="callout" style="margin:0 0 12px">Vous avez abonné votre équipe depuis votre espace MFO&nbsp;? Consultez <a href="#mfo-equipe">cette réponse</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
                 <div class="step"><span class="step-num">3</span><span class="step-text">Supprimez la personne, puis réinvitez-la immédiatement</span></div>
               </div>
               <div class="callout">Le rattachement est immédiat. L'accès aux quiz est débloqué pour votre bénéficiaire.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Abonnement d'équipe via MFO -->
+    <section class="faq-section" id="mfo">
+      <div class="section-header">
+        <div class="section-icon" aria-hidden="true">🛒</div>
+        <h2>Abonnement d'équipe via Ma Formation Officinale</h2>
+      </div>
+      <div class="callout" style="margin:0 0 20px">Cette rubrique s'adresse uniquement au responsable de l'abonnement (le plus souvent le titulaire) qui a souscrit, ou souhaite souscrire, une offre d'équipe depuis son espace Ma Formation Officinale. Vous êtes membre de l'équipe&nbsp;? Vous n'avez rien à souscrire ni à payer.</div>
+      <div class="accordion">
+
+        <div class="accordion-item" id="mfo-abonnement">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-abonnement">
+            <span class="accordion-btn-text"><span aria-hidden="true">🛒</span> Abonner mon équipe depuis mon espace MFO</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-abonnement">
+            <div class="accordion-body-inner">
+              <div class="steps">
+                <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.maformationofficinale.com/connexion" target="_blank" rel="noopener noreferrer">https://www.maformationofficinale.com/connexion</a></span></div>
+                <div class="step"><span class="step-num">2</span><span class="step-text">Cliquez sur votre prénom (en haut à droite) → <strong>«&nbsp;Ma pharmacie&nbsp;»</strong> → <strong>«&nbsp;Défimédoc&nbsp;»</strong></span></div>
+                <div class="step"><span class="step-num">3</span><span class="step-text">Choisissez votre formule, puis le nombre de licences</span></div>
+                <div class="step"><span class="step-num">4</span><span class="step-text">Cliquez sur <strong>«&nbsp;Continuer et signer&nbsp;»</strong> et validez la signature par SMS</span></div>
+                <div class="step"><span class="step-num">5</span><span class="step-text">Ajoutez les membres de votre équipe</span></div>
+              </div>
+              <div class="callout">L'offre comprend 2 mois d'essai gratuit.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" id="mfo-equipe">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-equipe">
+            <span class="accordion-btn-text"><span aria-hidden="true">👥</span> Gérer les licences et les membres de mon équipe</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-equipe">
+            <div class="accordion-body-inner">
+              <div class="steps">
+                <div class="step"><span class="step-num">1</span><span class="step-text">Dans votre espace MFO, ouvrez votre prénom → <strong>«&nbsp;Ma pharmacie&nbsp;»</strong> → <strong>«&nbsp;Défimédoc&nbsp;»</strong></span></div>
+                <div class="step"><span class="step-num">2</span><span class="step-text">Ajoutez ou retirez des licences et des membres</span></div>
+              </div>
+              <div class="callout">Un collaborateur n'apparaît dans la liste que s'il a finalisé la création de son compte Ma Formation Officinale.</div>
+              <div class="callout">Pour changer le responsable de l'abonnement, écrivez à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" id="mfo-factures">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-factures">
+            <span class="accordion-btn-text"><span aria-hidden="true">📄</span> Retrouver la facture de mon abonnement d'équipe</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-factures">
+            <div class="accordion-body-inner">
+              <p>Votre abonnement Défimédoc figure sur votre facture Ma Formation Officinale. Il n'y a pas de moyen de paiement à enregistrer sur defimedoc.fr. Une question&nbsp;? <a href="tel:0241324242">02 41 32 42 42</a>.</p>
             </div>
           </div>
         </div>
@@ -419,7 +422,7 @@
             <div class="accordion-body-inner">
               <p>Découvrez notre offre couplée avec Ma Formation Officinale&nbsp;:</p>
               <p style="margin-top:10px"><a href="https://www.maformationofficinale.com/pages/loffre-ma-formation-officinale-x-defimedoc" target="_blank"><span aria-hidden="true">→</span> Ma Formation Officinale × Défimédoc</a></p>
-              <p style="margin-top:10px"><a href="#mfo"><span aria-hidden="true">→</span> Abonnement via Ma Formation Officinale</a></p>
+              <p style="margin-top:10px"><a href="#mfo"><span aria-hidden="true">→</span> Abonnement d'équipe via Ma Formation Officinale</a></p>
             </div>
           </div>
         </div>
