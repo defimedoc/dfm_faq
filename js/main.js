@@ -44,6 +44,17 @@ function toggle(btn) {
   if (!isOpen) item.classList.add('open');
 }
 
+// Ouvre l'accordéon ciblé par l'ancre de l'URL (ex. #tuto-mcps) et défile jusqu'à lui
+function openFromHash() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (!item || !item.classList.contains('accordion-item')) return;
+  if (!item.classList.contains('open')) toggle(item.querySelector('.accordion-btn'));
+  item.scrollIntoView();
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
+document.fonts.ready.then(openFromHash); // recale après le chargement des polices, qui décale la page
+
 // Surlignage du lien sidebar au scroll
 document.addEventListener('DOMContentLoaded', () => {
   const sections = document.querySelectorAll('.faq-section');

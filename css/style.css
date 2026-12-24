@@ -308,6 +308,12 @@ main {
   border: 1px solid var(--grey-light);
   display: block;
 }
+.andpc-img-portrait {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  align-self: center;
+}
 .andpc-table {
   width: 100%;
   border-collapse: collapse;
@@ -324,6 +330,12 @@ main {
   white-space: nowrap;
   width: 40%;
 }
+
+/* Tutoriel Ma Certif' Pro Santé */
+#tuto-mcps { scroll-margin-top: 84px; } /* en-tête collant de 68px + marge */
+#tuto-mcps.open .accordion-body { max-height: none; } /* contenu long : jamais tronqué */
+#tuto-mcps .andpc-img { height: auto; }
+#tuto-mcps .andpc-table td:first-child { white-space: normal; } /* évite un débordement sur mobile */
 
 /* Checklist */
 .checklist { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
