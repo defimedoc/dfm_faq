@@ -69,23 +69,31 @@ const clearSearch = (function () {
   const sections = [...document.querySelectorAll('.faq-section, .subsection')];
   const normalize = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/’/g, "'").replace(/œ/g, 'oe').replace(/\s+/g, ' ').trim();
+  // Découpe en mots : « l'essai » → « l essai » ; « e-mail », « email » et « mail » sont équivalents
+  const toWords = t => normalize(t).replace(/\be-?mails?\b/g, 'mail').replace(/[^a-z0-9]+/g, ' ').trim();
+  // Mots ignorés pour que « comment annuler mon abonnement » fonctionne
+  const stopWords = new Set(('a ai au aux avec ca ce cette combien comment dans de des du elle en est et faire faut il j je l la le les ma me mes mon '
+    + 'n ne on ou par pas peut peux pour pourquoi puis qu quand que quel quelle quels quelles qui quoi s sa se ses si son sur un une veux votre vos').split(' '));
   const items = [...document.querySelectorAll('.accordion-item')]
     .map(el => {
       // « factures mfo » doit trouver la question de la rubrique MFO : on ajoute id et titre des (sous-)sections
       const parents = [[el.closest('.faq-section'), 'h2'], [el.closest('.subsection'), 'h3']].filter(([p]) => p);
       const context = parents.map(([p, title]) => p.id + ' ' + p.querySelector(title).textContent);
-      return { el, text: normalize([...context, el.dataset.keywords || '', el.textContent].join(' ')) };
+      return { el, text: ' ' + toWords([...context, el.dataset.keywords || '', el.textContent].join(' ')) };
     });
   const badges     = document.getElementById('liste-badges');
   const badgeNames = [...badges.querySelectorAll('td:first-child')].map(td => normalize(td.textContent));
   let timer, lastSent;
 
   function filter() {
-    const words = normalize(input.value).split(' ').filter(Boolean)
-      .map(w => w.length > 3 ? w.replace(/[sx]$/, '') : w); // « factures » trouve aussi « facture »
+    const typed = toWords(input.value).split(' ').filter(Boolean);
+    const useful = typed.filter(w => !stopWords.has(w));
+    const words = (useful.length ? useful : typed)
+      .map(w => w.length > 3 ? w.replace(/(s|(?<=[ae]u)x)$/, '') : w); // « factures » trouve aussi « facture »
     let count = 0;
     items.forEach(({ el, text }) => {
-      el.hidden = !words.every(w => text.includes(w));
+      // Début de mot uniquement : « pc » ne trouve pas « DPC »
+      el.hidden = !words.every(w => text.includes(' ' + w));
       if (!el.hidden) count++;
     });
     sections.forEach(s => { s.hidden = !s.querySelector('.accordion-item:not([hidden])'); });
