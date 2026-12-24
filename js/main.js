@@ -65,14 +65,19 @@ const clearSearch = (function () {
   const input    = document.getElementById('faq-search');
   const status   = document.getElementById('search-status');
   const noResult = document.getElementById('no-result');
-  const sections = [...document.querySelectorAll('.faq-section')];
+  const choice   = document.getElementById('choix-parcours');
+  const sections = [...document.querySelectorAll('.faq-section, .subsection')];
   const normalize = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/’/g, "'").replace(/œ/g, 'oe').replace(/\s+/g, ' ').trim();
   const items = [...document.querySelectorAll('.accordion-item')]
     .map(el => {
-      const section = el.closest('.faq-section'); // « factures mfo » doit trouver la question de la rubrique MFO
-      return { el, text: normalize([section.id, section.querySelector('h2').textContent, el.textContent].join(' ')) };
+      // « factures mfo » doit trouver la question de la rubrique MFO : on ajoute id et titre des (sous-)sections
+      const parents = [[el.closest('.faq-section'), 'h2'], [el.closest('.subsection'), 'h3']].filter(([p]) => p);
+      const context = parents.map(([p, title]) => p.id + ' ' + p.querySelector(title).textContent);
+      return { el, text: normalize([...context, el.dataset.keywords || '', el.textContent].join(' ')) };
     });
+  const badges     = document.getElementById('liste-badges');
+  const badgeNames = [...badges.querySelectorAll('td:first-child')].map(td => normalize(td.textContent));
   let timer, lastSent;
 
   function filter() {
@@ -84,6 +89,8 @@ const clearSearch = (function () {
       if (!el.hidden) count++;
     });
     sections.forEach(s => { s.hidden = !s.querySelector('.accordion-item:not([hidden])'); });
+    choice.hidden = words.length > 0;
+    badges.open = words.some(w => w.length > 1 && badgeNames.some(b => b.startsWith(w)));
     noResult.hidden = count > 0;
     status.textContent = !words.length ? '' : count === 0 ? 'Aucun résultat' : count + (count > 1 ? ' résultats' : ' résultat');
 
@@ -163,22 +170,29 @@ window.addEventListener('hashchange', () => {
   openFromHash();
 });
 openFromHash();
-document.fonts.ready.then(openFromHash); // recale après le chargement des polices, qui décale la page
+// Recale après le chargement des polices, qui décale la page
+document.fonts.ready.then(() => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView();
+  openFromHash();
+});
 
-// Surlignage du lien sidebar au scroll
+// Surlignage du lien sidebar au scroll (la sous-section l'emporte sur sa section)
 document.addEventListener('DOMContentLoaded', () => {
-  const sections = document.querySelectorAll('.faq-section');
+  const targets  = [...document.querySelectorAll('.faq-section, .subsection')];
   const navLinks = document.querySelectorAll('.sidebar nav a');
+  const visible  = new Set();
 
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.forEach(a => a.classList.remove('active'));
-        const link = document.querySelector(`.sidebar nav a[href="#${e.target.id}"]`);
-        if (link) link.classList.add('active');
-      }
+    entries.forEach(e => { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+    const current = targets.filter(t => visible.has(t)).pop();
+    if (!current) return;
+    const parent = current.classList.contains('subsection') ? current.closest('.faq-section') : null;
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.hash === '#' + current.id);
+      a.classList.toggle('active-parent', !!parent && a.hash === '#' + parent.id);
     });
   }, { rootMargin: '-30% 0px -60% 0px' });
 
-  sections.forEach(s => observer.observe(s));
+  targets.forEach(t => observer.observe(t));
 });

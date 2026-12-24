@@ -148,7 +148,7 @@ main {
 .hero-mobile-title { display: none; }
 
 @media (max-width: 780px) {
-  main { grid-template-columns: 1fr; }
+  main { grid-template-columns: minmax(0, 1fr); }
   .sidebar { display: none; }
   .header-title { display: none; }
   .hero-mobile-title { display: block; }
@@ -182,6 +182,9 @@ main {
 .sidebar nav a .nav-icon { font-size: 1rem; flex-shrink: 0; }
 .sidebar nav a:hover { background: var(--teal-light); color: var(--teal-dark); text-decoration: none; }
 .sidebar nav a.active { background: var(--teal-light); color: var(--teal-dark); font-weight: 600; }
+
+.sidebar nav a.nav-sub { padding: 6px 12px 6px 41px; font-size: .84rem; }
+.sidebar nav a.active-parent { color: var(--teal-dark); font-weight: 600; }
 
 /* Sections */
 .faq-section { margin-bottom: 48px; scroll-margin-top: 84px; } /* titre visible sous l'en-tête collant */
@@ -267,6 +270,7 @@ main {
   border-top: 1px solid var(--grey-light);
   font-size: .92rem;
   color: var(--text-body);
+  overflow-wrap: anywhere; /* adresses longues sur mobile */
 }
 .accordion-item.open .accordion-body {
   max-height: 5000px;
@@ -292,6 +296,48 @@ main {
 .accordion-body-inner ul li { padding-left: 18px; position: relative; }
 .accordion-body-inner ul li::before { content: '→'; position: absolute; left: 0; color: var(--teal-dark); font-size: .8rem; }
 
+/* Gérer mon équipe : choix du parcours et sous-sections */
+.choice { margin: 28px 0; }
+.choice h3, .subsection h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  margin-bottom: 14px;
+}
+.choice-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1.5px solid var(--grey-light);
+  border-left-width: 5px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-body);
+  font-size: .91rem;
+  transition: box-shadow var(--transition);
+}
+.choice-card:hover { color: var(--text-body); text-decoration: none; box-shadow: var(--shadow-md); }
+.choice-card strong { color: var(--blue-dark); font-size: .95rem; }
+.choice p { margin-top: 12px; font-size: .88rem; }
+.subsection {
+  margin-top: 28px;
+  padding-left: 18px;
+  border-left: 5px solid;
+  scroll-margin-top: 84px;
+}
+.choice-defimedoc { border-left-color: var(--teal); }
+.choice-mfo { border-left-color: var(--blue-light); }
+.sub-defimedoc { border-color: var(--teal); }
+.sub-mfo { border-color: var(--blue-light); }
+@media (max-width: 600px) {
+  .choice-cards { grid-template-columns: 1fr; }
+  .subsection { padding-left: 12px; }
+}
+
 /* Étapes numérotées */
 .steps { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
 .step  { display: flex; align-items: flex-start; gap: 12px; }
@@ -306,7 +352,7 @@ main {
   display: flex; align-items: center; justify-content: center;
   margin-top: 1px;
 }
-.step-text { flex: 1; font-size: .91rem; overflow-wrap: anywhere; } /* adresses longues sur mobile */
+.step-text { flex: 1; font-size: .91rem; }
 
 /* Callout */
 .callout {
@@ -386,10 +432,16 @@ main {
   width: 40%;
 }
 
+.andpc-table th { padding: 7px 10px; border: 1px solid var(--grey-light); text-align: left; color: var(--text-dark); }
+@media (max-width: 600px) {
+  .andpc-table td:first-child { white-space: normal; } /* évite un débordement */
+}
+.badges summary { cursor: pointer; font-weight: 600; color: var(--blue-dark); }
+.badges table { margin-top: 10px; }
+
 /* Tutoriel Ma Certif' Pro Santé */
 #tuto-mcps.open .accordion-body { max-height: none; } /* contenu long : jamais tronqué */
 #tuto-mcps .andpc-img { height: auto; }
-#tuto-mcps .andpc-table td:first-child { white-space: normal; } /* évite un débordement sur mobile */
 
 /* Checklist */
 .checklist { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
