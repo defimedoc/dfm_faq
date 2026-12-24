@@ -10,7 +10,7 @@ faq-defimedoc/
 ├── css/
 │   └── style.css       ← Tous les styles (variables, composants)
 ├── js/
-│   └── main.js         ← Accordion + surlignage sidebar au scroll
+│   └── main.js         ← Accordion, recherche, liens directs, mesure, surlignage sidebar
 ├── assets/
 │   └── img/
 │       ├── logo-white.png       ← Logo blanc (header)
@@ -38,18 +38,20 @@ Déposer le dossier à la racine ou dans un sous-dossier du vhost. Aucune dépen
 Chaque question est un bloc `.accordion-item` dans `index.html` :
 
 ```html
-<div class="accordion-item">
-  <button class="accordion-btn" onclick="toggle(this)">
-    <span class="accordion-btn-text">❓ Ma question ici</span>
-    <span class="accordion-chevron">▼</span>
+<div class="accordion-item" id="ma-question">
+  <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-ma-question">
+    <span class="accordion-btn-text"><span aria-hidden="true">❓</span> Ma question ici</span>
+    <span class="accordion-chevron" aria-hidden="true">▼</span>
   </button>
-  <div class="accordion-body">
+  <div class="accordion-body" id="reponse-ma-question">
     <div class="accordion-body-inner">
       <!-- Contenu HTML libre -->
     </div>
   </div>
 </div>
 ```
+
+L'`id` doit être court, unique et ne plus changer une fois publié : il sert de lien direct (`…/#ma-question`). Le bouton « Copier le lien » et la recherche sont ajoutés automatiquement par `main.js`.
 
 ### Composants disponibles dans `.accordion-body-inner`
 
@@ -65,7 +67,7 @@ Chaque question est un bloc `.accordion-item` dans `index.html` :
 1. Ajouter un `<section class="faq-section" id="ma-section">` dans `index.html`
 2. Ajouter le lien correspondant dans la sidebar :
 ```html
-<a href="#ma-section"><span class="nav-icon">🔧</span> Ma section</a>
+<a href="#ma-section"><span class="nav-icon" aria-hidden="true">🔧</span> Ma section</a>
 ```
 
 ## Variables CSS (couleurs)

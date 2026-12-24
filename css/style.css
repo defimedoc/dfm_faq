@@ -36,6 +36,19 @@ body {
 a { color: var(--teal-dark); text-decoration: none; transition: color var(--transition); }
 a:hover { color: var(--blue-light); text-decoration: underline; }
 
+/* Accessibilité */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 2px; }
+header :focus-visible, .hero :focus-visible, .cta-band :focus-visible,
+footer :focus-visible, .cookie-banner :focus-visible { outline-color: var(--teal); }
+
 /* Header */
 header {
   background: var(--blue-dark);
@@ -99,6 +112,27 @@ header {
   font-size: 1.05rem;
 }
 
+/* Recherche */
+.search { position: relative; max-width: 520px; margin: 0 auto; }
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1.5px solid var(--teal-mid);
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 1rem;
+}
+.search-input::placeholder { color: var(--text-body); opacity: 1; }
+.no-result {
+  background: var(--white);
+  border: 1.5px solid var(--grey-light);
+  border-radius: var(--radius-md);
+  padding: 24px 20px;
+  text-align: center;
+}
+
 /* Layout */
 main {
   max-width: 1100px;
@@ -150,7 +184,7 @@ main {
 .sidebar nav a.active { background: var(--teal-light); color: var(--teal-dark); font-weight: 600; }
 
 /* Sections */
-.faq-section { margin-bottom: 48px; }
+.faq-section { margin-bottom: 48px; scroll-margin-top: 84px; } /* titre visible sous l'en-tête collant */
 .section-header {
   display: flex;
   align-items: center;
@@ -181,6 +215,7 @@ main {
   border: 1.5px solid var(--grey-light);
   border-radius: var(--radius-md);
   overflow: hidden;
+  scroll-margin-top: 84px; /* en-tête collant de 68px + marge */
   box-shadow: var(--shadow-sm);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
@@ -198,6 +233,8 @@ main {
   gap: 12px;
   text-align: left;
 }
+.accordion-btn:focus-visible { outline-offset: -4px; border-radius: var(--radius-md); }
+.accordion-btn, .accordion-body a, .copy-link { scroll-margin-top: 84px; } /* focus clavier jamais sous l'en-tête */
 .accordion-btn-text {
   font-family: 'Poppins', sans-serif;
   font-size: .95rem;
@@ -222,7 +259,8 @@ main {
 .accordion-body {
   max-height: 0;
   overflow: hidden;
-  transition: max-height .35s cubic-bezier(.4,0,.2,1);
+  visibility: hidden; /* réponse fermée : ni lue, ni atteignable au clavier */
+  transition: max-height .35s cubic-bezier(.4,0,.2,1), visibility 0s .35s;
 }
 .accordion-body-inner {
   padding: 16px 20px 20px;
@@ -230,7 +268,24 @@ main {
   font-size: .92rem;
   color: var(--text-body);
 }
-.accordion-item.open .accordion-body { max-height: 5000px; }
+.accordion-item.open .accordion-body {
+  max-height: 5000px;
+  visibility: visible;
+  transition: max-height .35s cubic-bezier(.4,0,.2,1), visibility 0s;
+}
+.copy-link {
+  display: block;
+  margin: 14px 0 0 auto;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-body);
+  font-family: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.copy-link:hover { background: var(--teal-light); color: var(--blue-dark); }
 .accordion-body-inner p { margin-bottom: 10px; }
 .accordion-body-inner p:last-child { margin-bottom: 0; }
 .accordion-body-inner ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -251,7 +306,7 @@ main {
   display: flex; align-items: center; justify-content: center;
   margin-top: 1px;
 }
-.step-text { flex: 1; font-size: .91rem; }
+.step-text { flex: 1; font-size: .91rem; overflow-wrap: anywhere; } /* adresses longues sur mobile */
 
 /* Callout */
 .callout {
@@ -332,7 +387,6 @@ main {
 }
 
 /* Tutoriel Ma Certif' Pro Santé */
-#tuto-mcps { scroll-margin-top: 84px; } /* en-tête collant de 68px + marge */
 #tuto-mcps.open .accordion-body { max-height: none; } /* contenu long : jamais tronqué */
 #tuto-mcps .andpc-img { height: auto; }
 #tuto-mcps .andpc-table td:first-child { white-space: normal; } /* évite un débordement sur mobile */
@@ -428,7 +482,7 @@ main {
 .cookie-btn-refuse:hover { background: rgba(255,255,255,.08); color: var(--white); }
 @media (max-width: 600px) {
   .cookie-banner { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .cookie-actions { width: 100%; }
+  .cookie-actions { width: 100%; flex-direction: column; }
   .cookie-btn { width: 100%; text-align: center; }
 }
 

@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAQ – Défimédoc</title>
+  <meta name="description" content="Abonnement, application, gestion d'équipe, DPC : retrouvez les réponses aux questions fréquentes sur Défimédoc." />
+
+  <!-- Open Graph (aperçu lors d'un partage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Défimédoc" />
+  <meta property="og:title" content="FAQ – Défimédoc" />
+  <meta property="og:description" content="Abonnement, application, gestion d'équipe, DPC : retrouvez les réponses aux questions fréquentes sur Défimédoc." />
+  <meta property="og:url" content="https://defimedoc.github.io/dfm_faq/" />
+  <meta property="og:image" content="https://defimedoc.github.io/dfm_faq/assets/img/logo-icon-green.png" />
+  <meta property="og:image:width" content="367" />
+  <meta property="og:image:height" content="364" />
+  <meta property="og:image:alt" content="Logo Défimédoc" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
@@ -25,7 +38,7 @@
       <img src="assets/img/logo-white.png" alt="défimedoc" />
     </a>
     <div class="header-title">Foire aux questions</div>
-    <a href="https://defimedoc.fr" class="header-link">← Retour au site principal</a>
+    <a href="https://defimedoc.fr" class="header-link"><span aria-hidden="true">←</span> Retour au site principal</a>
   </div>
 </header>
 
@@ -33,6 +46,11 @@
 <section class="hero">
   <h1 class="hero-mobile-title">Foire aux questions</h1>
   <p>Vous vous posez une question sur votre abonnement, le DPC, l'application, ou la gestion de votre équipe&nbsp;? Retrouvez toutes les réponses ici.</p>
+  <form class="search" role="search" onsubmit="return false">
+    <label class="sr-only" for="faq-search">Rechercher dans la FAQ</label>
+    <input type="search" id="faq-search" class="search-input" placeholder="Rechercher une question…" autocomplete="off" />
+    <p class="sr-only" id="search-status" role="status"></p>
+  </form>
 </section>
 
 <!-- Contenu principal -->
@@ -42,31 +60,37 @@
   <aside class="sidebar">
     <div class="sidebar-title">Thèmes</div>
     <nav>
-      <a href="#profil"><span class="nav-icon">👤</span> Profil &amp; Facturation</a>
-      <a href="#navigation"><span class="nav-icon">📱</span> Navigation</a>
-      <a href="#equipe"><span class="nav-icon">👥</span> Gestion d'équipe</a>
-      <a href="#commercial"><span class="nav-icon">🤝</span> Commercial</a>
-      <a href="#dpc"><span class="nav-icon">🎓</span> DPC</a>
+      <a href="#profil"><span class="nav-icon" aria-hidden="true">👤</span> Profil &amp; Facturation</a>
+      <a href="#navigation"><span class="nav-icon" aria-hidden="true">📱</span> Navigation</a>
+      <a href="#mfo"><span class="nav-icon" aria-hidden="true">🛒</span> Abonnement via Ma Formation Officinale</a>
+      <a href="#equipe"><span class="nav-icon" aria-hidden="true">👥</span> Gestion d'équipe</a>
+      <a href="#commercial"><span class="nav-icon" aria-hidden="true">🤝</span> Commercial</a>
+      <a href="#dpc"><span class="nav-icon" aria-hidden="true">🎓</span> DPC</a>
     </nav>
   </aside>
 
   <!-- FAQ -->
   <div class="content">
 
+    <div class="no-result" id="no-result" hidden>
+      <p><strong>Aucun résultat</strong></p>
+      <p>Écrivez-nous à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</p>
+    </div>
+
     <!-- Profil & Facturation -->
     <section class="faq-section" id="profil">
       <div class="section-header">
-        <div class="section-icon">👤</div>
+        <div class="section-icon" aria-hidden="true">👤</div>
         <h2>Profil &amp; Facturation</h2>
       </div>
       <div class="accordion">
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">🔄 Modifier votre profil</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="modifier-profil">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-modifier-profil">
+            <span class="accordion-btn-text"><span aria-hidden="true">🔄</span> Modifier votre profil</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-modifier-profil">
             <div class="accordion-body-inner">
               <p>Pour modifier votre <strong>statut professionnel</strong> (étudiant, pharmacien adjoint, titulaire, préparateur…) ou votre <strong>numéro RPPS</strong>&nbsp;:</p>
               <div class="steps">
@@ -74,18 +98,19 @@
                 <div class="step"><span class="step-num">2</span><span class="step-text">Rendez-vous dans la rubrique <strong>«&nbsp;Mon profil&nbsp;»</strong></span></div>
               </div>
               <p style="margin-top:12px">Vous pouvez également modifier ces informations directement dans <strong>votre profil au sein de l'application</strong>.</p>
-              <div class="callout"><strong>📧 Changer d'adresse email&nbsp;:</strong> Envoyez votre demande à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a></div>
+              <div class="callout"><strong><span aria-hidden="true">📧</span> Changer d'adresse email&nbsp;:</strong> Envoyez votre demande à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a></div>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">💳 Modifier ou ajouter un moyen de paiement</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="moyen-paiement">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-moyen-paiement">
+            <span class="accordion-btn-text"><span aria-hidden="true">💳</span> Modifier ou ajouter un moyen de paiement</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-moyen-paiement">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Cliquez sur votre pseudo en haut à droite → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
@@ -95,13 +120,14 @@
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📄 Retrouver vos factures</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="factures">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-factures">
+            <span class="accordion-btn-text"><span aria-hidden="true">📄</span> Retrouver vos factures</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-factures">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <p><strong>Abonnement souscrit via l'application&nbsp;:</strong></p>
               <ul>
                 <li><a href="https://support.apple.com/fr-fr/HT204088" target="_blank">Apple Store – voir la procédure</a></li>
@@ -123,17 +149,17 @@
     <!-- Navigation -->
     <section class="faq-section" id="navigation">
       <div class="section-header">
-        <div class="section-icon">📱</div>
+        <div class="section-icon" aria-hidden="true">📱</div>
         <h2>Navigation dans l'application</h2>
       </div>
       <div class="accordion">
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">🔎 Retrouver les feedbacks sans refaire le quiz</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="revoir-feedbacks">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-revoir-feedbacks">
+            <span class="accordion-btn-text"><span aria-hidden="true">🔎</span> Retrouver les feedbacks sans refaire le quiz</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-revoir-feedbacks">
             <div class="accordion-body-inner">
               <p>Vous souhaitez revoir les explications d'un quiz déjà réalisé sans le refaire intégralement&nbsp;?</p>
               <div class="callout">Rendez-vous dans l'onglet correspondant de la fiche <strong>«&nbsp;Essentiels&nbsp;»</strong> de chaque quiz.</div>
@@ -141,12 +167,12 @@
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">⚙️ L'application ne se lance pas ou se ferme toute seule</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="appli-bloquee">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-appli-bloquee">
+            <span class="accordion-btn-text"><span aria-hidden="true">⚙️</span> L'application ne se lance pas ou se ferme toute seule</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-appli-bloquee">
             <div class="accordion-body-inner">
               <p>Suite à certaines mises à jour, l'application peut rencontrer des difficultés au démarrage.</p>
               <div class="callout"><strong>Solution rapide&nbsp;:</strong> Désinstallez puis réinstallez l'application. Vous retrouverez automatiquement vos quiz et votre historique.</div>
@@ -154,25 +180,26 @@
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">⚙️ Mon identifiant ou mot de passe n'est pas reconnu</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="connexion-refusee">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-connexion-refusee">
+            <span class="accordion-btn-text"><span aria-hidden="true">⚙️</span> Mon identifiant ou mot de passe n'est pas reconnu</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-connexion-refusee">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <p>Suite à certaines mises à jour, l'application peut rencontrer des difficultés de connexion.</p>
               <div class="callout"><strong>Solution rapide&nbsp;:</strong> Désinstallez puis réinstallez l'application, puis retentez de vous connecter.</div>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">💬 Poser une question à Défimédoc</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="poser-question">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-poser-question">
+            <span class="accordion-btn-text"><span aria-hidden="true">💬</span> Poser une question à Défimédoc</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-poser-question">
             <div class="accordion-body-inner">
               <ul>
                 <li>Depuis l'application, via l'onglet <strong>«&nbsp;Remarque&nbsp;»</strong> disponible après chaque question de quiz</li>
@@ -185,102 +212,183 @@
       </div>
     </section>
 
+    <!-- Abonnement via MFO -->
+    <section class="faq-section" id="mfo">
+      <div class="section-header">
+        <div class="section-icon" aria-hidden="true">🛒</div>
+        <h2>Abonnement via Ma Formation Officinale</h2>
+      </div>
+      <div class="accordion">
+
+        <div class="accordion-item" id="mfo-abonnement">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-abonnement">
+            <span class="accordion-btn-text"><span aria-hidden="true">🛒</span> S'abonner à Défimédoc depuis son espace MFO</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-abonnement">
+            <div class="accordion-body-inner">
+              <div class="steps">
+                <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.maformationofficinale.com/connexion" target="_blank" rel="noopener noreferrer">https://www.maformationofficinale.com/connexion</a></span></div>
+                <div class="step"><span class="step-num">2</span><span class="step-text">Cliquez sur votre prénom (en haut à droite) → <strong>«&nbsp;Ma pharmacie&nbsp;»</strong> → <strong>«&nbsp;Défimédoc&nbsp;»</strong></span></div>
+                <div class="step"><span class="step-num">3</span><span class="step-text">Choisissez votre formule, puis le nombre de licences</span></div>
+                <div class="step"><span class="step-num">4</span><span class="step-text">Cliquez sur <strong>«&nbsp;Continuer et signer&nbsp;»</strong> et validez la signature par SMS</span></div>
+                <div class="step"><span class="step-num">5</span><span class="step-text">Ajoutez les membres de votre équipe</span></div>
+              </div>
+              <div class="callout">L'offre comprend 2 mois d'essai gratuit.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" id="mfo-identifiants">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-identifiants">
+            <span class="accordion-btn-text"><span aria-hidden="true">🔑</span> Quels identifiants utiliser dans l'application ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-identifiants">
+            <div class="accordion-body-inner">
+              <p>Votre compte Défimédoc est créé automatiquement. Connectez-vous avec l'adresse e-mail et le mot de passe de votre compte Ma Formation Officinale. C'est aussi le cas pour chaque membre de votre équipe.</p>
+              <div class="callout">Vous aviez déjà un compte Défimédoc ou la connexion échoue&nbsp;? Écrivez à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" id="mfo-equipe">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-equipe">
+            <span class="accordion-btn-text"><span aria-hidden="true">👥</span> Gérer les licences et les membres</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-equipe">
+            <div class="accordion-body-inner">
+              <div class="steps">
+                <div class="step"><span class="step-num">1</span><span class="step-text">Dans votre espace MFO, ouvrez votre prénom → <strong>«&nbsp;Ma pharmacie&nbsp;»</strong> → <strong>«&nbsp;Défimédoc&nbsp;»</strong></span></div>
+                <div class="step"><span class="step-num">2</span><span class="step-text">Ajoutez ou retirez des licences et des membres</span></div>
+              </div>
+              <div class="callout">Un collaborateur n'apparaît dans la liste que s'il a finalisé la création de son compte Ma Formation Officinale.</div>
+              <div class="callout">Pour changer le responsable de l'abonnement, écrivez à <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" id="mfo-factures">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-mfo-factures">
+            <span class="accordion-btn-text"><span aria-hidden="true">📄</span> Factures et paiement</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body" id="reponse-mfo-factures">
+            <div class="accordion-body-inner">
+              <p>Votre abonnement Défimédoc figure sur votre facture Ma Formation Officinale. Il n'y a pas de moyen de paiement à enregistrer sur defimedoc.fr. Une question&nbsp;? <a href="tel:0241324242">02 41 32 42 42</a>.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Gestion d'équipe -->
     <section class="faq-section" id="equipe">
       <div class="section-header">
-        <div class="section-icon">👥</div>
+        <div class="section-icon" aria-hidden="true">👥</div>
         <h2>Suivre et gérer mon équipe</h2>
       </div>
       <div class="accordion">
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📊 Ajouter ou supprimer des licences</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="licences">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-licences">
+            <span class="accordion-btn-text"><span aria-hidden="true">📊</span> Ajouter ou supprimer des licences</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-licences">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <p>Contactez-nous directement&nbsp;: <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a></p>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📊 Suivre son équipe avec le compte TEAM</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="statistiques">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-statistiques">
+            <span class="accordion-btn-text"><span aria-hidden="true">📊</span> Suivre son équipe avec le compte TEAM</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-statistiques">
             <div class="accordion-body-inner">
               <div class="steps">
-                <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a> depuis un navigateur web</span></div>
-                <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo (haut à droite) → <strong>«&nbsp;Statistiques&nbsp;»</strong></span></div>
-                <div class="step"><span class="step-num">3</span><span class="step-text">Consultez les statistiques détaillées de votre équipe</span></div>
+                <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank" rel="noopener noreferrer">www.defimedoc.fr</a> depuis un navigateur web.</span></div>
+                <div class="step"><span class="step-num">2</span><span class="step-text">Cliquez sur votre pseudo (en haut à droite) → <strong>«&nbsp;Statistiques&nbsp;»</strong>. Accès direct&nbsp;: <a href="https://defimedoc.fr/me/my-team" target="_blank" rel="noopener noreferrer">https://defimedoc.fr/me/my-team</a></span></div>
+                <div class="step"><span class="step-num">3</span><span class="step-text">Choisissez toute l'équipe ou un seul membre dans le menu <strong>«&nbsp;Changez la sélection&nbsp;»</strong>.</span></div>
+                <div class="step"><span class="step-num">4</span><span class="step-text">Parcourez les onglets <strong>«&nbsp;Moyennes&nbsp;»</strong>, <strong>«&nbsp;Score cumulé&nbsp;»</strong> et <strong>«&nbsp;Badges&nbsp;»</strong>.</span></div>
               </div>
+              <p style="margin-top:12px">Mois par mois, vous voyez le nombre de quiz faits, validés (score de 70/100 ou plus) et refaits.</p>
+              <div class="callout">Le détail des notes quiz par quiz n'est pas affiché. Ces statistiques sont consultables sur le site, pas dans l'application.</div>
+              <div class="callout">Abonné depuis votre espace MFO&nbsp;? Le bouton <strong>«&nbsp;Statistiques de mon équipe&nbsp;»</strong>, dans la gestion de votre abonnement Défimédoc, mène à la même page.</div>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📊 Ajouter ou supprimer des membres de l'équipe</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="membres">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-membres">
+            <span class="accordion-btn-text"><span aria-hidden="true">📊</span> Ajouter ou supprimer des membres de l'équipe</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-membres">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
                 <div class="step"><span class="step-num">3</span><span class="step-text">Inscrivez ou désinscrivez les membres de votre équipe</span></div>
               </div>
               <div class="callout">Si le mail d'invitation n'est pas parti ou si le rattachement est incorrect&nbsp;: supprimez la personne, puis réinvitez-la immédiatement.</div>
-              <p style="margin-top:12px">📺 <a href="https://www.youtube.com/watch?v=W1Wm9lKtx_0" target="_blank">Tutoriel vidéo – Inviter vos bénéficiaires</a></p>
+              <p style="margin-top:12px"><span aria-hidden="true">📺</span> <a href="https://www.youtube.com/watch?v=W1Wm9lKtx_0" target="_blank">Tutoriel vidéo – Inviter vos bénéficiaires</a></p>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📊 Mon bénéficiaire n'a pas reçu le mail d'invitation</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="invitation-non-recue">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-invitation-non-recue">
+            <span class="accordion-btn-text"><span aria-hidden="true">📊</span> Mon bénéficiaire n'a pas reçu le mail d'invitation</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-invitation-non-recue">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
                 <div class="step"><span class="step-num">3</span><span class="step-text">Supprimez la personne, puis réinvitez-la immédiatement</span></div>
               </div>
-              <p style="margin-top:12px">📺 <a href="https://www.youtube.com/watch?v=3FU0G7eRXTs" target="_blank">Tutoriel vidéo – Mail d'invitation</a></p>
+              <p style="margin-top:12px"><span aria-hidden="true">📺</span> <a href="https://www.youtube.com/watch?v=3FU0G7eRXTs" target="_blank">Tutoriel vidéo – Mail d'invitation</a></p>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📊 Modifier un membre de l'équipe</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="modifier-membre">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-modifier-membre">
+            <span class="accordion-btn-text"><span aria-hidden="true">📊</span> Modifier un membre de l'équipe</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-modifier-membre">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
                 <div class="step"><span class="step-num">3</span><span class="step-text">Cliquez sur <strong>«&nbsp;Supprimer le bénéficiaire&nbsp;»</strong></span></div>
                 <div class="step"><span class="step-num">4</span><span class="step-text">Inscrivez le nouveau bénéficiaire et cliquez sur <strong>«&nbsp;Inviter&nbsp;»</strong></span></div>
               </div>
-              <p style="margin-top:12px">📺 <a href="https://www.youtube.com/watch?v=neffwU9n69M" target="_blank">Tutoriel vidéo – Modifier un membre</a></p>
+              <p style="margin-top:12px"><span aria-hidden="true">📺</span> <a href="https://www.youtube.com/watch?v=neffwU9n69M" target="_blank">Tutoriel vidéo – Modifier un membre</a></p>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📊 Un bénéficiaire est invité à s'abonner alors qu'il devrait être rattaché</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="rattachement">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-rattachement">
+            <span class="accordion-btn-text"><span aria-hidden="true">📊</span> Un bénéficiaire est invité à s'abonner alors qu'il devrait être rattaché</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-rattachement">
             <div class="accordion-body-inner">
+              <div class="callout" style="margin:0 0 12px">Vous vous êtes abonné depuis votre espace MFO&nbsp;? Suivez plutôt <a href="#mfo">cette rubrique</a>.</div>
               <div class="steps">
                 <div class="step"><span class="step-num">1</span><span class="step-text">Connectez-vous sur <a href="https://www.defimedoc.fr" target="_blank">www.defimedoc.fr</a></span></div>
                 <div class="step"><span class="step-num">2</span><span class="step-text">Pseudo → <strong>«&nbsp;Mon abonnement&nbsp;»</strong></span></div>
@@ -297,20 +405,21 @@
     <!-- Commercial -->
     <section class="faq-section" id="commercial">
       <div class="section-header">
-        <div class="section-icon">🤝</div>
+        <div class="section-icon" aria-hidden="true">🤝</div>
         <h2>Commercial</h2>
       </div>
       <div class="accordion">
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">🤝 Partenariat avec Ma Formation Officinale</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="partenariat-mfo">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-partenariat-mfo">
+            <span class="accordion-btn-text"><span aria-hidden="true">🤝</span> Partenariat avec Ma Formation Officinale</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-partenariat-mfo">
             <div class="accordion-body-inner">
               <p>Découvrez notre offre couplée avec Ma Formation Officinale&nbsp;:</p>
-              <p style="margin-top:10px"><a href="https://www.maformationofficinale.com/pages/loffre-ma-formation-officinale-x-defimedoc" target="_blank">→ Ma Formation Officinale × Défimédoc</a></p>
+              <p style="margin-top:10px"><a href="https://www.maformationofficinale.com/pages/loffre-ma-formation-officinale-x-defimedoc" target="_blank"><span aria-hidden="true">→</span> Ma Formation Officinale × Défimédoc</a></p>
+              <p style="margin-top:10px"><a href="#mfo"><span aria-hidden="true">→</span> Abonnement via Ma Formation Officinale</a></p>
             </div>
           </div>
         </div>
@@ -321,17 +430,17 @@
     <!-- DPC -->
     <section class="faq-section" id="dpc">
       <div class="section-header">
-        <div class="section-icon">🎓</div>
+        <div class="section-icon" aria-hidden="true">🎓</div>
         <h2>DPC – Développement Professionnel Continu</h2>
       </div>
       <div class="accordion">
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">❓ Qu'est-ce que le DPC ?</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="dpc-definition">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-dpc-definition">
+            <span class="accordion-btn-text"><span aria-hidden="true">❓</span> Qu'est-ce que le DPC ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-dpc-definition">
             <div class="accordion-body-inner">
               <p>Le DPC est une <strong>obligation triennale</strong> pour tous les professionnels de santé. Chaque pharmacien doit suivre un parcours de formation validant deux types d'actions&nbsp;:</p>
               <ul style="margin-top:10px">
@@ -342,30 +451,30 @@
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">❓ Qui peut suivre une formation DPC avec Défimédoc ?</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="dpc-eligibilite">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-dpc-eligibilite">
+            <span class="accordion-btn-text"><span aria-hidden="true">❓</span> Qui peut suivre une formation DPC avec Défimédoc ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-dpc-eligibilite">
             <div class="accordion-body-inner">
               <p>Les formations DPC sont accessibles aux&nbsp;:</p>
               <div class="checklist" style="margin-top:10px">
-                <div class="checklist-item"><span class="check-icon">✓</span><span>Pharmaciens titulaires</span></div>
-                <div class="checklist-item"><span class="check-icon">✓</span><span>Pharmaciens adjoints</span></div>
-                <div class="checklist-item"><span class="check-icon">✓</span><span>Pharmaciens remplaçants</span></div>
+                <div class="checklist-item"><span class="check-icon"><span aria-hidden="true">✓</span></span><span>Pharmaciens titulaires</span></div>
+                <div class="checklist-item"><span class="check-icon"><span aria-hidden="true">✓</span></span><span>Pharmaciens adjoints</span></div>
+                <div class="checklist-item"><span class="check-icon"><span aria-hidden="true">✓</span></span><span>Pharmaciens remplaçants</span></div>
               </div>
               <div class="callout" style="margin-top:12px">Les <strong>préparateurs</strong> ne sont pas encore éligibles aux formations DPC sur l'application Défimédoc.</div>
             </div>
           </div>
         </div>
 
-        <div class="accordion-item open">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📱 Comment valider son DPC avec Défimédoc ?</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item open" id="dpc-valider">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="true" aria-controls="reponse-dpc-valider">
+            <span class="accordion-btn-text"><span aria-hidden="true">📱</span> Comment valider son DPC avec Défimédoc ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body" style="max-height:1000px">
+          <div class="accordion-body" id="reponse-dpc-valider">
             <div class="accordion-body-inner">
               <p>Pour valider votre action DPC via Défimédoc :</p>
               <div class="criteria-card">
@@ -385,17 +494,17 @@
           </div>
         </div>
 
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📄 Comment recevoir son attestation DPC ?</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="dpc-attestation">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-dpc-attestation">
+            <span class="accordion-btn-text"><span aria-hidden="true">📄</span> Comment recevoir son attestation DPC ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-dpc-attestation">
             <div class="accordion-body-inner">
               <p>L'attestation est générée <strong>automatiquement</strong> dès que vous remplissez les critères :</p>
               <div class="checklist" style="margin-top:10px">
-                <div class="checklist-item"><span class="check-icon">✓</span><span>Abonnement actif pendant <strong>12 mois</strong></span></div>
-                <div class="checklist-item"><span class="check-icon">✓</span><span>Au moins <strong>60 % des quiz débloqués</strong> validés</span></div>
+                <div class="checklist-item"><span class="check-icon"><span aria-hidden="true">✓</span></span><span>Abonnement actif pendant <strong>12 mois</strong></span></div>
+                <div class="checklist-item"><span class="check-icon"><span aria-hidden="true">✓</span></span><span>Au moins <strong>60 % des quiz débloqués</strong> validés</span></div>
               </div>
               <div class="callout" style="margin-top:12px">Elle vous est envoyée par mail à l'adresse de votre compte, tous les 12 mois à partir de la date de validation.</div>
               <p style="margin-top:12px">Vous n'avez rien reçu&nbsp;? Contactez-nous&nbsp;: <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a></p>
@@ -404,12 +513,12 @@
         </div>
 
         <!-- TUTORIEL ANDPC -->
-        <div class="accordion-item">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📤 Comment déposer son attestation DPC sur le site ANDPC ?</span>
-            <span class="accordion-chevron">▼</span>
+        <div class="accordion-item" id="tuto-andpc">
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-tuto-andpc">
+            <span class="accordion-btn-text"><span aria-hidden="true">📤</span> Comment déposer son attestation DPC sur le site ANDPC ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-tuto-andpc">
             <div class="accordion-body-inner">
               <p>Ce tutoriel vous guide pas à pas pour déposer votre attestation sur le site officiel de l'Agence nationale du DPC.</p>
               <div class="callout">Vous pouvez aussi consulter le <a href="https://cnppharmacie.org/wp-content/uploads/2026/02/Completer-son-DPC-CNP-Pharmacie.pdf" target="_blank" rel="noopener noreferrer">document édité par le CNP Pharmacie (PDF)</a>.</div>
@@ -447,13 +556,13 @@
                     <tr><td>Libellé de l'organisme</td><td><strong>DMVP Formation</strong></td></tr>
                     <tr><td>Libellé de l'action</td><td><strong>Défimédoc</strong></td></tr>
                     <tr><td>Profession</td><td><strong>Pharmacien</strong></td></tr>
-                    <tr><td>Type d'action</td><td><strong>Formation continue</strong> ✓</td></tr>
-                    <tr><td>Méthodes</td><td><strong>Formation en ligne ou e-learning</strong> ✓</td></tr>
+                    <tr><td>Type d'action</td><td><strong>Formation continue</strong> <span aria-hidden="true">✓</span></td></tr>
+                    <tr><td>Méthodes</td><td><strong>Formation en ligne ou e-learning</strong> <span aria-hidden="true">✓</span></td></tr>
                     <tr><td>Date de fin de l'action</td><td><strong>Date indiquée sur votre attestation</strong></td></tr>
                     <tr><td>Durée totale</td><td><strong>10 heures</strong></td></tr>
-                    <tr><td>Format de l'action</td><td><strong>Non présentiel</strong> ✓</td></tr>
+                    <tr><td>Format de l'action</td><td><strong>Non présentiel</strong> <span aria-hidden="true">✓</span></td></tr>
                     <tr><td>Description de l'action</td><td>Facultatif</td></tr>
-                    <tr><td>Financement</td><td><strong>Auto financement</strong> ✓</td></tr>
+                    <tr><td>Financement</td><td><strong>Auto financement</strong> <span aria-hidden="true">✓</span></td></tr>
                     <tr><td>Justificatif</td><td><strong>Votre attestation DPC reçue en PDF</strong></td></tr>
                   </table>
                   <img src="assets/img/andpc/etape3-formulaire.jpg?v=2" alt="Formulaire ANDPC – partie haute" class="andpc-img" />
@@ -468,7 +577,7 @@
                 </div>
                 <div class="andpc-step-body">
                   <p>Cliquez sur <strong>Valider</strong> en bas du formulaire pour enregistrer votre action de formation.</p>
-                  <div class="callout" style="margin-top:8px">✅ <strong>Félicitations&nbsp;!</strong> Votre attestation est enregistrée dans votre document de traçabilité DPC.</div>
+                  <div class="callout" style="margin-top:8px"><span aria-hidden="true">✅</span> <strong>Félicitations&nbsp;!</strong> Votre attestation est enregistrée dans votre document de traçabilité DPC.</div>
                 </div>
               </div>
 
@@ -478,11 +587,11 @@
 
         <!-- TUTORIEL MA CERTIF' PRO SANTÉ -->
         <div class="accordion-item" id="tuto-mcps">
-          <button class="accordion-btn" onclick="toggle(this)">
-            <span class="accordion-btn-text">📤 Comment déclarer son attestation Défimédoc sur Ma Certif' Pro Santé ?</span>
-            <span class="accordion-chevron">▼</span>
+          <button type="button" class="accordion-btn" onclick="toggle(this)" aria-expanded="false" aria-controls="reponse-tuto-mcps">
+            <span class="accordion-btn-text"><span aria-hidden="true">📤</span> Comment déclarer son attestation Défimédoc sur Ma Certif' Pro Santé ?</span>
+            <span class="accordion-chevron" aria-hidden="true">▼</span>
           </button>
-          <div class="accordion-body">
+          <div class="accordion-body" id="reponse-tuto-mcps">
             <div class="accordion-body-inner">
               <p>Ma Certif' Pro Santé est le site officiel de la certification périodique. Si vous êtes pharmacien, chaque attestation annuelle Défimédoc s'y déclare comme une action de l'axe 1.</p>
               <div class="callout">Préparez votre attestation (PDF, JPG ou PNG, 8&nbsp;Mo maximum) et votre application e-CPS ou votre carte CPS.</div>
@@ -570,8 +679,8 @@
       <h3>Vous n'avez pas trouvé votre réponse&nbsp;?</h3>
       <p>Notre équipe est disponible pour vous accompagner.</p>
       <div class="cta-links">
-        <a href="mailto:contact@defimedoc.fr" class="btn-primary">✉️ contact@defimedoc.fr</a>
-        <a href="tel:0241324242" class="btn-ghost">📞 02 41 32 42 42</a>
+        <a href="mailto:contact@defimedoc.fr" class="btn-primary"><span aria-hidden="true">✉️</span> contact@defimedoc.fr</a>
+        <a href="tel:0241324242" class="btn-ghost"><span aria-hidden="true">📞</span> 02 41 32 42 42</a>
       </div>
     </div>
 
@@ -580,7 +689,7 @@
 
 <!-- Footer -->
 <footer>
-  <p>© 2025 Défimédoc — <a href="https://defimedoc.fr">defimedoc.fr</a> — <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a> — 02 41 32 42 42</p>
+  <p>© <span id="annee">2026</span> Défimédoc — <a href="https://defimedoc.fr">defimedoc.fr</a> — <a href="mailto:contact@defimedoc.fr">contact@defimedoc.fr</a> — 02 41 32 42 42</p>
 </footer>
 
 <!-- Cookies -->
