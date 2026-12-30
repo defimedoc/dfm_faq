@@ -15,7 +15,7 @@ faq-defimedoc/
 │   └── img/
 │       ├── site/                ← Fichiers repris tels quels de www.defimedoc.fr
 │       │   ├── background-top.png   ← Fond du hero (/assets/background-top-BE8SGWyz.png)
-│       │   └── logo-picto.svg       ← Picto vert de la barre de navigation
+│       │   └── logo-picto.svg       ← Picto vert de l'en-tête
 │       ├── andpc/, mcps/        ← Captures des tutoriels
 │       └── favicon.png          ← Favicon onglet navigateur
 └── README.md
@@ -82,7 +82,7 @@ Le jour de la mise en ligne, retrouver tous les endroits à adapter avec `grep -
 Le design reprend le CSS en production sur `www.defimedoc.fr` (relevé le 29/12/2026 sur `/` et `/dpc`). Les classes styled-components citées sont générées au build : elles peuvent changer, elles servent seulement à retrouver le composant.
 
 ### À ne pas reprendre
-La barre de navigation, le bandeau contact, le pied de page et le bandeau cookies ne sont là que pour la version autonome : le site a déjà les siens. Ne reprendre que `.hero` et `<main>`.
+L'en-tête, le bandeau contact, le pied de page et le bandeau cookies ne sont là que pour la version autonome : le site a déjà les siens. Ne reprendre que `.hero` et `<main>`.
 
 ### Correspondance des composants
 
@@ -93,7 +93,6 @@ La barre de navigation, le bandeau contact, le pied de page et le bandeau cookie
 | `.accordion-icon` | Bouton rond de cette FAQ (`.opened` une fois ouvert) | `.hxOVuu` |
 | `.separator` | Trait vert dégradé (`hr`) | `.bxQwLP` |
 | `.top` | Fond du hero de l'accueil | `.bTwjrZ` |
-| `.navbar` | Barre de navigation | `.hCOOOI` |
 | `.btn` | Bouton vert | `.kAhWWW` |
 | `.search-input` | Style global `input` | — |
 | `.contact` | Bandeau « Besoin d'informations » | `.czZRei` |
@@ -108,7 +107,8 @@ Dans `:root`, au début de `css/style.css` : `--green` `#00e5a6`, `--navy` `#032
 Polices : `brother-1816` (titres, kit Adobe Fonts `cvz1ogp` du site) et `Montserrat` (textes).
 
 ### Écarts volontaires avec le site
-- **Pas de violet** : `#726aff` est réservé à l'univers DPC. La FAQ reprend la structure de l'accordéon de `/dpc`, mais avec les couleurs de l'accueil (titres `#163262`, trait gris, vert au survol et à l'ouverture). Le bouton « Formation DPC » du menu est en contour blanc.
+- **Pas de menu du site** : seulement le logo et un lien de retour, pour montrer que la FAQ est un espace à part.
+- **Pas de violet** : `#726aff` est réservé à l'univers DPC. La FAQ reprend la structure de l'accordéon de `/dpc`, mais avec les couleurs de l'accueil (titres `#163262`, trait gris, vert au survol et à l'ouverture).
 - Titre des questions en 1.25rem au lieu de 1.5em (37 questions sur la page).
 - Liens dans les réponses en `#104784` (bleu des dégradés de `/dpc`) souligné : le vert `#00e5a6` est trop clair sur fond blanc.
 - Texte du pied de page éclairci (`#8ea4e4`), pour la même raison de lisibilité.
