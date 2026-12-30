@@ -63,6 +63,12 @@ L'`id` doit être court, unique et ne plus changer une fois publié : il sert de
 | Liste à cocher | `.checklist` + `.checklist-item` | Critères, éligibilité |
 | Carte métriques | `.criteria-card` + `.crit` | Ex : critères DPC |
 
+## Formulaire de contact (à venir)
+
+Un formulaire est prévu sur `https://www.defimedoc.fr/contact`, pas encore en production. **D'ici là, ne pas créer de lien vers cette adresse** : la FAQ renvoie vers `contact@defimedoc.fr`.
+
+Le jour de la mise en ligne, retrouver tous les endroits à adapter avec `grep -n 'mailto:contact@defimedoc.fr' index.html`, puis remplacer le lien et sa phrase (« Écrivez-nous à… »).
+
 ## Ajouter une section
 
 1. Ajouter un `<section class="faq-section" id="ma-section">` dans `index.html`
